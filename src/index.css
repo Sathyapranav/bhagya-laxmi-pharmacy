@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply font-sans antialiased text-slate-600 bg-slate-50/50 transition-colors duration-300;
+  }
+  
+  body.dark {
+    @apply text-slate-400 bg-[#070b13];
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-extrabold text-slate-900 tracking-tight transition-colors duration-300;
+  }
+  
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    @apply text-slate-50;
+  }
+}
+
+@layer components {
+  /* Ultra-Premium Glassmorphism Backdrop styling */
+  .glass-nav {
+    @apply bg-white/75 dark:bg-[#070b13]/75 backdrop-blur-md border-b border-slate-200/40 dark:border-slate-800/40;
+  }
+  
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-900/60 backdrop-blur-sm border border-slate-200/50 dark:border-slate-800/30;
+  }
+  
+  .glass-float {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-white/20 dark:border-slate-800/50 shadow-lg shadow-slate-100/50 dark:shadow-none;
+  }
+
+  /* Stripe-like premium cards with micro-borders and soft glows */
+  .premium-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/70 shadow-sm transition-all duration-300;
+  }
+  
+  .premium-card:hover {
+    @apply border-brand-green-500/30 dark:border-brand-green-500/20 shadow-md shadow-brand-green-500/5;
+  }
+  
+  /* Thin modern scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-200 dark:bg-slate-800 rounded-full hover:bg-slate-300 dark:hover:bg-slate-700;
+  }
+}
+
+/* Custom premium color and utility helpers */
+.text-gradient-primary {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-green-600 via-teal-600 to-brand-blue-600 dark:from-brand-green-500 dark:via-emerald-400 dark:to-brand-blue-500;
+}
+
+.button-premium-green {
+  @apply bg-brand-green-600 dark:bg-brand-green-500 hover:bg-slate-900 dark:hover:bg-white text-white dark:text-slate-900 font-bold transition-all duration-300 transform active:scale-95 shadow-sm shadow-brand-green-500/10 hover:-translate-y-0.5;
+}
+
+.button-premium-blue {
+  @apply bg-brand-blue-600 dark:bg-brand-blue-500 hover:bg-slate-900 dark:hover:bg-white text-white dark:text-slate-900 font-bold transition-all duration-300 transform active:scale-95 shadow-sm shadow-brand-blue-500/10 hover:-translate-y-0.5;
+}
+
+.button-premium-outline {
+  @apply border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 font-semibold transition-all duration-300 transform active:scale-95 hover:-translate-y-0.5;
+}
+
+/* Medicine capsule animated backgrounds */
+@keyframes flyCapsule {
+  0% {
+    transform: translateY(105vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.15;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(-25vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.capsule-animation-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.capsule-item {
+  position: absolute;
+  bottom: -60px;
+  width: 20px;
+  height: 40px;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: flyCapsule 20s linear infinite;
+}
+
+.capsule-item-1 {
+  left: 8%;
+  animation-duration: 16s;
+  animation-delay: 0s;
+  background: linear-gradient(to bottom, #10b981 50%, #eff6ff 50%);
+}
+
+.capsule-item-2 {
+  left: 28%;
+  animation-duration: 22s;
+  animation-delay: 4s;
+  background: linear-gradient(to bottom, #3b82f6 50%, #dcfce7 50%);
+  width: 15px;
+  height: 30px;
+}
+
+.capsule-item-3 {
+  left: 72%;
+  animation-duration: 18s;
+  animation-delay: 2s;
+  background: linear-gradient(to bottom, #059669 50%, #f0fdf4 50%);
+  width: 18px;
+  height: 36px;
+}
+
+.capsule-item-4 {
+  left: 88%;
+  animation-duration: 26s;
+  animation-delay: 6s;
+  background: linear-gradient(to bottom, #2563eb 50%, #ffffff 50%);
+  width: 14px;
+  height: 28px;
+}
