@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../App';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, UploadCloud, Check } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function EnquiryModal() {
   const { 
@@ -51,7 +52,7 @@ export default function EnquiryModal() {
       // WhatsApp message preparation
       const whatsappText = `Hello Bhagya Laxmi Generic Medical Store,\n\nI want to check medicine availability:\n*Name:* ${name}\n*Phone:* ${phone}\n*Medicine Needed:* ${enquiryMedicine}\n*Instructions:* ${details || 'None'}\n${fileName ? `*Prescription File:* ${fileName}` : ''}`;
       
-      const whatsappUrl = `https://wa.me/919999999999?text=${encodeURIComponent(whatsappText)}`;
+      const whatsappUrl = `https://wa.me/${config.contact.whatsapp}?text=${encodeURIComponent(whatsappText)}`;
       
       // Redirect
       window.open(whatsappUrl, '_blank');

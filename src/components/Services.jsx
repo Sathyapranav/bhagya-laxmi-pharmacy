@@ -2,6 +2,7 @@ import React from 'react';
 import { useApp } from '../App';
 import { motion } from 'framer-motion';
 import { FileText, CheckSquare, MessageSquare, Truck, ShoppingBag, Calendar, ArrowRight } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function Services() {
   const { t, openEnquiry } = useApp();
@@ -12,7 +13,7 @@ export default function Services() {
         const catalog = document.getElementById('products');
         if (catalog) catalog.scrollIntoView({ behavior: 'smooth' });
     }},
-    { key: 'card3', icon: MessageSquare, action: () => window.open("https://wa.me/919999999999?text=Hello,%20I'd%20like%20to%20order%20medicines.", "_blank") },
+    { key: 'card3', icon: MessageSquare, action: () => window.open(`https://wa.me/${config.contact.whatsapp}?text=Hello,%20I'd%20like%20to%2520order%2520medicines.`, "_blank") },
     { key: 'card4', icon: Truck, action: () => {
         const contact = document.getElementById('contact');
         if (contact) contact.scrollIntoView({ behavior: 'smooth' });

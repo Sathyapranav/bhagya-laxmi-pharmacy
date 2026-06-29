@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../App';
 import { MapPin, Phone, Mail, AlertCircle } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function Footer() {
   const { t } = useApp();
@@ -61,15 +62,15 @@ export default function Footer() {
           <ul className="space-y-4 text-sm">
             <li className="flex gap-2.5 items-start">
               <MapPin className="w-4.5 h-4.5 text-brand-green-600 mt-0.5 shrink-0" />
-              <span>36, Nagarjuna Sagar Road, Chaitanya Nagar, Hastinapuram, Hyderabad, TS, 500079</span>
+              <span>{config.location.address}</span>
             </li>
             <li className="flex gap-2.5 items-center">
               <Phone className="w-4.5 h-4.5 text-brand-green-600 shrink-0" />
-              <span className="font-semibold">+91 99999 99999</span>
+              <span className="font-semibold">{config.contact.phone1}</span>
             </li>
             <li className="flex gap-2.5 items-center">
               <Mail className="w-4.5 h-4.5 text-brand-green-600 shrink-0" />
-              <span>info@bhagyalaxmigeneric.com</span>
+              <span>{config.contact.email}</span>
             </li>
           </ul>
         </div>

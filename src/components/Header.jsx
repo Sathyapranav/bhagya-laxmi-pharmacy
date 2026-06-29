@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../App';
 import { Moon, Sun, Menu, X, Globe, Phone, MessageSquare } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function Header() {
   const { theme, setTheme, lang, setLang, t } = useApp();
@@ -124,12 +125,12 @@ export default function Header() {
           </button>
 
           {/* Quick Contact Buttons */}
-          <a href="tel:+919999999999" className="button-premium-outline text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+          <a href={`tel:${config.contact.phone1}`} className="button-premium-outline text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
             <Phone className="w-3.5 h-3.5 text-brand-blue-600 dark:text-brand-blue-500" />
             <span>{t('nav.callNow')}</span>
           </a>
 
-          <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" className="button-premium-green text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+          <a href={`https://wa.me/${config.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="button-premium-green text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
             <MessageSquare className="w-3.5 h-3.5 fill-white" />
             <span>{t('nav.whatsApp')}</span>
           </a>
@@ -191,11 +192,11 @@ export default function Header() {
 
           {/* Quick contact buttons at bottom of drawer */}
           <div className="flex flex-col gap-3 pt-6 border-t border-slate-100 dark:border-slate-800/20">
-            <a href="tel:+919999999999" className="w-full py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2">
+            <a href={`tel:${config.contact.phone1}`} className="w-full py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-center font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2">
               <Phone className="w-4 h-4 text-brand-blue-600" />
               <span>{t('nav.callNow')}</span>
             </a>
-            <a href="https://wa.me/919999999999" target="_blank" rel="noopener noreferrer" className="w-full py-3.5 rounded-xl bg-brand-green-600 text-white text-center font-bold flex items-center justify-center gap-2 shadow-lg shadow-brand-green-600/10">
+            <a href={`https://wa.me/${config.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="w-full py-3.5 rounded-xl bg-brand-green-600 text-white text-center font-bold flex items-center justify-center gap-2 shadow-lg shadow-brand-green-600/10">
               <MessageSquare className="w-4 h-4 fill-white" />
               <span>{t('nav.whatsApp')}</span>
             </a>

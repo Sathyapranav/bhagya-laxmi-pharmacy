@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../App';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Clock, Truck, Send } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function Contact() {
   const { t, showToast } = useApp();
@@ -59,7 +60,7 @@ export default function Contact() {
                   {t('contact.infoAddressTitle')}
                 </h4>
                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                  36, Nagarjuna Sagar Road, Chaitanya Nagar, Hastinapuram, Hyderabad, Telangana 500079
+                  {config.location.address}
                 </p>
               </div>
             </div>
@@ -74,8 +75,8 @@ export default function Contact() {
                   {t('contact.infoPhoneTitle')}
                 </h4>
                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
-                  +91 99999 99999 <br />
-                  +91 88888 88888
+                  {config.contact.phone1} <br />
+                  {config.contact.phone2}
                 </p>
               </div>
             </div>
@@ -90,7 +91,7 @@ export default function Contact() {
                   {t('contact.infoHoursTitle')}
                 </h4>
                 <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-semibold">
-                  Monday - Sunday: 08:00 AM - 10:00 PM
+                  {config.workingHours}
                 </p>
               </div>
             </div>

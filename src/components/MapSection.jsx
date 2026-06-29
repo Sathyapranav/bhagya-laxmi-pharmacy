@@ -1,7 +1,8 @@
 import React from 'react';
 import { useApp } from '../App';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Clock, Compass } from 'lucide-react';
+import { MapPin, Phone, Compass } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function MapSection() {
   const { t } = useApp();
@@ -12,7 +13,7 @@ export default function MapSection() {
       {/* Map iframe container */}
       <iframe 
         className="w-full h-[350px] md:h-full border-none z-0 relative"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3809.248380290124!2d78.55027131487588!3d17.33719498810793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9f7831d102e3%3A0xe54d4ff46b7a9de!2sChaitanya%20Nagar%2C%20Hastinapuram%2C%20Hyderabad%2C%20Telangana%20500079!5e0!3m2!1sen!2sin!4v1624800000000!5m2!1sen!2sin" 
+        src={config.location.googleMapsEmbed}
         allowFullScreen="" 
         loading="lazy" 
         title={t('map.title')}
@@ -41,7 +42,7 @@ export default function MapSection() {
         {/* CTAs */}
         <div className="grid grid-cols-2 gap-3">
           <a 
-            href="https://maps.google.com/?q=36,+Nagarjuna+Sagar+Road,+Chaitanya+Nagar,+Hastinapuram,+Hyderabad" 
+            href={config.location.googleMapsLink}
             target="_blank" 
             rel="noopener noreferrer" 
             className="py-3 px-4 rounded-xl bg-brand-green-600 hover:bg-brand-green-700 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-brand-green-600/10 hover:-translate-y-0.5 transition-all duration-200"
@@ -51,7 +52,7 @@ export default function MapSection() {
           </a>
           
           <a 
-            href="tel:+919999999999" 
+            href={`tel:${config.contact.phone1}`}
             className="py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-850 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-xs flex items-center justify-center gap-1.5 hover:-translate-y-0.5 transition-all duration-200"
           >
             <Phone className="w-4 h-4 text-brand-blue-600" />

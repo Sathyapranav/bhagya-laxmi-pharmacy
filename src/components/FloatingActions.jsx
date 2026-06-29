@@ -1,12 +1,13 @@
 import React from 'react';
 import { Phone, MessageSquare, Compass } from 'lucide-react';
+import { config } from '../data/config';
 
 export default function FloatingActions() {
   return (
     <div className="fixed bottom-6 right-6 z-[999] flex flex-col gap-3" role="group" aria-label="Quick contact triggers">
       {/* WhatsApp Button */}
       <a 
-        href="https://wa.me/919999999999" 
+        href={`https://wa.me/${config.contact.whatsapp}`}
         target="_blank" 
         rel="noopener noreferrer" 
         className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25d366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-lg shadow-[#25d366]/20 transition-all duration-300 hover:-translate-y-1 hover:scale-105"
@@ -18,7 +19,7 @@ export default function FloatingActions() {
 
       {/* Call Button */}
       <a 
-        href="tel:+919999999999" 
+        href={`tel:${config.contact.phone1}`}
         className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-brand-blue-600 hover:bg-brand-blue-750 text-white flex items-center justify-center shadow-lg shadow-brand-blue-600/20 transition-all duration-300 hover:-translate-y-1 hover:scale-105"
         aria-label="Call Store"
         title="Call Store"
@@ -28,7 +29,7 @@ export default function FloatingActions() {
 
       {/* Directions Button */}
       <a 
-        href="https://maps.google.com/?q=36,+Nagarjuna+Sagar+Road,+Chaitanya+Nagar,+Hastinapuram,+Hyderabad" 
+        href={config.location.googleMapsLink}
         target="_blank" 
         rel="noopener noreferrer" 
         className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-r from-brand-green-600 to-brand-green-700 hover:from-brand-green-700 hover:to-brand-green-900 text-white flex items-center justify-center shadow-lg shadow-brand-green-600/20 transition-all duration-300 hover:-translate-y-1 hover:scale-105"

@@ -3,6 +3,7 @@ import { useApp } from '../App';
 import { motion } from 'framer-motion';
 import { Search, MapPin, MessageSquare, Award, Truck, Star } from 'lucide-react';
 import heroImage from '../assets/hero_pharmacist.png';
+import { config } from '../data/config';
 
 export default function Hero() {
   const { t, openEnquiry } = useApp();
@@ -88,7 +89,7 @@ export default function Hero() {
           {/* CTA Group buttons */}
           <div className="flex flex-wrap gap-4 mb-10 w-full md:w-auto">
             <a 
-              href="https://wa.me/919999999999?text=Hello%20Bhagya%20Laxmi%20Pharmacy,%20I'd%20like%20to%20order%20medicines." 
+              href={`https://wa.me/${config.contact.whatsapp}?text=Hello%20Bhagya%20Laxmi%20Pharmacy,%20I'd%20like%20to%20order%20medicines.`}
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex-1 md:flex-none py-3.5 px-6 rounded-xl bg-brand-green-600 hover:bg-brand-green-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-md shadow-brand-green-600/10 hover:-translate-y-0.5 transition-all duration-200"
@@ -97,7 +98,7 @@ export default function Hero() {
               <span>{t('hero.ctaOrder')}</span>
             </a>
             <a 
-              href="https://maps.google.com/?q=36,+Nagarjuna+Sagar+Road,+Chaitanya+Nagar,+Hastinapuram,+Hyderabad" 
+              href={config.location.googleMapsLink}
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex-1 md:flex-none py-3.5 px-6 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm flex items-center justify-center gap-2 hover:-translate-y-0.5 transition-all duration-200"

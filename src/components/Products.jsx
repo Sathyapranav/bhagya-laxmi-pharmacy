@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../App';
 import { motion, AnimatePresence } from 'framer-motion';
 import { medicinesData } from '../data/medicines';
+import { filterMedicines } from '../utils/filter';
 import { Pill, Activity, Leaf, Heart, ArrowRight, Frown, ShoppingBag } from 'lucide-react';
 
 export default function Products() {
@@ -20,12 +21,7 @@ export default function Products() {
   };
 
   // Filter medicines based on Category Pill AND Catalog Search input
-  const filteredMedicines = medicinesData.filter(med => {
-    const matchesFilter = activeFilter === 'all' || med.category === activeFilter;
-    const matchesSearch = med.name.toLowerCase().includes(catalogSearch.toLowerCase()) ||
-                          med.desc.toLowerCase().includes(catalogSearch.toLowerCase());
-    return matchesFilter && matchesSearch;
-  });
+  const filteredMedicines = filterMedicines(medicinesData, activeFilter, catalogSearch);
 
   const filterOptions = ['all', 'generic', 'otc', 'device', 'baby'];
 
